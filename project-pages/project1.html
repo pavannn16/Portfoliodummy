@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html data-wf-domain="PavanChauhan.webflow.io" data-wf-page="67b49554529dc07ba9c85596" data-wf-site="67b49553529dc07ba9c8553b" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <title>
+   Real-Time ASL Recognition | Pavan Chauhan
+  </title>
+  <meta content="Real-Time ASL Recognition | Pavan Chauhan" property="og:title"/>
+  <meta content="Real-Time ASL Recognition | Pavan Chauhan" property="twitter:title"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Webflow" name="generator"/>
+  <link href="../styles1.css" rel="stylesheet" type="text/css"/>
+  <style>
+   @media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id="18a3253a-5c9a-51dd-9498-d9dd6ce0066d"] {-webkit-transform:translate3d(0, 150%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 150%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 150%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 150%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="45bba02c-041e-1d83-f0df-a96d6da98368"] {-webkit-transform:translate3d(0, 2.75rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 2.75rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 2.75rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 2.75rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}}
+  </style>
+  <script type="text/javascript">
+   !function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);
+  </script>
+  <link href="../assets/websitelogo.png" rel="shortcut icon" type="image/x-icon" sizes="16x16"/>
+  <link href="../assets/websitelogo.png" rel="icon" type="image/png" sizes="32x32"/>
+  <link href="../assets/websitelogo.png" rel="apple-touch-icon" sizes="180x180"/>
+  <!-- Keep this css code to improve the font quality-->
+  <style>
+   * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -o-font-smoothing: antialiased;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+  }
+
+  /* Enhanced smooth scrolling for all browsers */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Prevent horizontal scroll on mobile */
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Mobile responsiveness for project pages */
+  @media (max-width: 768px) {
+    .project-hero h1 {
+      font-size: 2.5rem !important;
+      line-height: 1.2 !important;
+    }
+
+    .project-content {
+      padding: 1rem !important;
+    }
+
+    .project-image img {
+      width: 100% !important;
+      height: auto !important;
+      border-radius: 12px !important;
+    }
+
+    .container-medium {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+
+    .navbar_menu {
+      background: rgba(0, 0, 0, 0.95) !important;
+      backdrop-filter: blur(20px) !important;
+    }
+
+    .project-tech-stack {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+    }
+
+    .tech-tag {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.875rem !important;
+    }
+  }
+
+  /* Tablet responsiveness */
+  @media (max-width: 991px) and (min-width: 769px) {
+    .project-hero h1 {
+      font-size: 3rem !important;
+    }
+
+    .container-medium {
+      padding-left: 1.5rem !important;
+      padding-right: 1.5rem !important;
+    }
+  }
+
+  .content-group {
+    opacity: 0;
+  }
+
+  .loader {
+    display: flex;
+  }
+
+  .word-mask {
+    overflow: hidden !important;
+    display: inline-flex;
+    padding: .15em;
+    margin: -.15em;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  /* Loader component for smooth transitions */
+  .loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 20000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .loader.active {
+    display: flex;
+  }
+
+  .loader_text-wrapper {
+    text-align: center;
+  }
+
+  .loader_text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: loaderTextSlide 0.8s ease-out forwards;
+  }
+
+  .loader_text.is-2 {
+    animation-delay: 0.2s;
+  }
+
+  .loader_text.is-3 {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes loaderTextSlide {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  </style>
+  <script defer="" src="../script1.js">
+  </script>
+  <style>
+   /* Project-specific hero improvements */
+  .section_hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 0;
+  }
+
+  .hero_content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero_heading {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+
+  .hero_heading .heading-style-h0 {
+    font-size: 8rem;
+    line-height: 1.5;
+    font-weight: 550;
+    letter-spacing: -0.03em;
+  }
+
+  /* Fix alignment for hero text lines */
+  .hero_heading-1, .hero_heading-2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero_heading-mask {
+    text-align: center;
+    display: inline-block;
+  }
+
+  /* Ensure consistent alignment for both hero heading lines */
+  .hero_heading .heading-style-h0,
+  .hero_heading .heading-style-h0.is-hero-second {
+    text-align: center;
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+  }
+
+  .hero_heading-mask.is-second {
+    text-align: center;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .hero_bottom {
+    margin-top: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero_content-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 2rem;
+  }
+
+  .hero_content-wrapper h1 {
+    font-size: 2.5rem;
+    line-height: 1.3;
+    margin: 0 auto 3rem auto;
+    font-weight: 400;
+    color: #fff;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  /* Tech stack positioning - perfectly center aligned */
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .webflow-link_wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Responsive hero adjustments */
+  @media (max-width: 991px) {
+    .hero_heading .heading-style-h0 {
+      font-size: 6rem;
+    }
+    
+    .hero_content-wrapper h1 {
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero_content-wrapper {
+      max-width: 900px;
+      padding: 0 1.5rem;
+    }
+
+    .tech-stack {
+      max-width: 900px;
+      gap: 1rem;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .section_hero {
+      padding: 3rem 0;
+    }
+
+    .hero_heading .heading-style-h0 {
+      font-size: 4rem;
+      line-height: 1.0;
+    }
+    
+    .hero_content-wrapper h1 {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    
+    .hero_heading {
+      margin-bottom: 3rem;
+    }
+
+    .hero_content-wrapper {
+      max-width: 100%;
+      padding: 0 1rem;
+    }
+
+    .tech-stack {
+      max-width: 100%;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .hero_heading .heading-style-h0 {
+      font-size: 3rem;
+    }
+    
+    .hero_content-wrapper h1 {
+      font-size: 1.5rem;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-stack {
+      gap: 0.6rem;
+      justify-content: center;
+    }
+
+    .tech-tag {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  /* Project Page Specific Styles */
+  body {
+    background: #000;
+    color: #fff;
+    font-family: inherit;
+    overflow-x: hidden;
+  }
+
+  /* Navbar hover animation */
+  .navbar_logo-link:hover .navbar_logo-text {
+    transform: translate(0%, -100%);
+  }
+
+  /* Project-specific content styles */
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .tech-tag {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.8rem 1.6rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tech-tag:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+  }
+
+  .project-content {
+    background: #fff;
+    color: #000;
+    padding: 6rem 0;
+    position: relative;
+  }
+
+  .project-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #e0e0e0 50%, transparent 100%);
+  }
+
+  .project-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .content-section {
+    margin-bottom: 6rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: sectionFadeIn 0.8s ease-out forwards;
+  }
+
+  .content-section:nth-child(1) { animation-delay: 0.2s; }
+  .content-section:nth-child(2) { animation-delay: 0.4s; }
+  .content-section:nth-child(3) { animation-delay: 0.6s; }
+  .content-section:nth-child(4) { animation-delay: 0.8s; }
+  .content-section:nth-child(5) { animation-delay: 1.0s; }
+  .content-section:nth-child(6) { animation-delay: 1.2s; }
+
+  @keyframes sectionFadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #000;
+    position: relative;
+    padding-bottom: 1rem;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: #000;
+  }
+
+  .section-subtitle {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+
+  .content-text {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    color: #444;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin: 4rem 0;
+    align-items: start;
+  }
+
+  .content-single {
+    margin: 4rem 0;
+  }
+
+  .image-container {
+    width: 100%;
+    margin: 3rem 0;
+    text-align: center;
+    position: relative;
+  }
+
+  .image-container::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: linear-gradient(45deg, transparent 0%, rgba(0,0,0,0.05) 50%, transparent 100%);
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .image-container:hover::before {
+    opacity: 1;
+  }
+
+  .project-image {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .project-image:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+  }
+
+  .image-caption {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 4rem 0;
+  }
+
+  .metric-card {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.03) 50%, transparent 100%);
+    transition: left 0.6s ease;
+  }
+
+  .metric-card:hover::before {
+    left: 100%;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    border-color: #000;
+  }
+
+  .metric-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0.5rem;
+  }
+
+  .metric-label {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 500;
+  }
+
+  .challenges-list {
+    margin: 3rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .challenge-item {
+    background: #f8f9fa;
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .challenge-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    border-color: #000;
+  }
+
+  .challenge-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #000;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+
+  .challenge-item:hover::before {
+    transform: scaleY(1);
+  }
+
+  .challenge-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #000;
+  }
+
+  .challenge-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  /* Fullscreen Modal */
+  .fullscreen-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    z-index: 20000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .fullscreen-modal.active {
+    display: flex;
+  }
+
+  .fullscreen-image {
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .fullscreen-close {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 20001;
+    backdrop-filter: blur(10px);
+    font-weight: 700;
+    min-width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fullscreen-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  /* Improved smooth transitions and background image hiding */
+  .background-image.hide {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: scale(0.8) !important;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  /* Smooth page transition overlay */
+  .page-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 15000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .page-transition-overlay.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .page-transition-overlay.fade-out {
+    background: linear-gradient(45deg, transparent 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+    opacity: 0;
+  }
+
+  .transition-image-container {
+    position: relative;
+    width: 90vw;
+    height: 70vh;
+    max-width: 1200px;
+    max-height: 800px;
+    background: #000;
+    border-radius: 24px;
+    overflow: hidden;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 50px 150px rgba(255, 255, 255, 0.1);
+  }
+
+  .transition-image-container.animate {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .transition-project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+  }
+
+  .transition-title {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+    right: 3rem;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    z-index: 2;
+  }
+
+  .transition-overlay-gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(transparent 0%, rgba(0,0,0,0.8) 100%);
+    z-index: 1;
+  }
+
+  /* Enhanced image visibility control */
+  .hero_content .background-image {
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hero_content .background-image.hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.9) translateY(20px);
+    filter: blur(10px);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .project-container {
+      padding: 0 1rem;
+    }
+
+    .content-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.3rem;
+    }
+
+    .content-text {
+      font-size: 1.1rem;
+    }
+
+    .metrics-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-number {
+      font-size: 2rem;
+    }
+
+    .challenges-list {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .challenge-item {
+      padding: 2rem;
+      min-width: auto;
+    }
+
+    .transition-image-container {
+      width: 95vw;
+      height: 60vh;
+      border-radius: 20px;
+    }
+    
+    .transition-title {
+      font-size: 2rem;
+      bottom: 2rem;
+      left: 2rem;
+      right: 2rem;
+    }
+
+    .loader_text {
+      font-size: 2rem;
+    }
+
+    .background-image.hide {
+      transform: scale(0.95) translateY(10px) !important;
+    }
+
+    .hero_heading {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero_bottom {
+      margin-top: 1rem;
+    }
+  }
+  </style>
+  <style>
+   /* Hide any Webflow branding badge if injected dynamically */
+a.w-webflow-badge,
+[data-wf-badge] {
+  display:none !important;
+  visibility:hidden !important;
+}
+  </style>
+  <script>
+   document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a.w-webflow-badge, [data-wf-badge]').forEach(el => el.remove());
+  // Mutation observer for any future injections
+  const observer = new MutationObserver(mutations => {
+    mutations.forEach(m => {
+      m.addedNodes.forEach(node => {
+        if (node.nodeType === 1 && (node.matches('a.w-webflow-badge') || node.hasAttribute('data-wf-badge'))) {
+          node.remove();
+        }
+      });
+    });
+  });
+  observer.observe(document.body, {childList:true, subtree:true});
+});
+  </script>
+  <style>
+   /* Smooth scroll & performance tweaks */
+html {
+  scroll-behavior: smooth;
+}
+
+.content-section,
+.transition-image-container {
+  will-change: opacity, transform;
+}  /* Smooth page transition handling */
+  .page-fade-in {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .page-fade-in.loaded {
+    opacity: 1;
+  }
+  
+  /* Initial loading state */
+  .page-wrapper {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .page-wrapper.loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Remove transform to ensure fixed header positioning */
+  .page-wrapper.loaded {
+    transform: none !important;
+  }
+  
+  /* Improved loader transitions */
+  .loader {
+    opacity: 1;
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .loader.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  /* Prevent flash of unstyled content */
+  .page-wrapper {
+    min-height: 100vh;
+  }
+  
+  /* Smooth content reveal */
+  [data-w-id] {
+    will-change: transform, opacity;
+  }
+  </style>
+  <style>
+    /* Ensure header stays on top of page wrapper */
+    .navbar_component {
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+  </style>
+ </head>
+ <body class="no-scrollbar page-fade-in">
+  <div class="loader" id="page-loader">
+   <div class="loader_text-wrapper">
+    <div class="loader_text-inner">
+     <div class="loader_text is-1">
+      Welcome!
+     </div>
+     <div class="loader_text is-2">
+      Loading
+     </div>
+     <div class="loader_text is-3">
+      project...
+     </div>
+    </div>
+   </div>
+   <div class="loader_bg">
+   </div>
+   <div class="loader_trigger">
+   </div>
+  </div>
+  <div class="page-wrapper" id="welcome">
+   <div class="global-styles w-embed">
+    <style>
+     /* Ensure all elements inherit the color from its parent */
+  body * {
+    color: inherit;
+  }
+
+  .wf-design-mode body.laptop {
+    zoom: 75%; /* Shrinks everything to 75% */
+  }
+  /*
+  a,
+  .w-input,
+  .w-select,
+  .w-tab-link,
+  .w-nav-link,
+  .w-slider-arrow-left,
+  .w-slider-arrow-right,
+  .w-dropdown-btn,
+  .w-dropdown-toggle,
+  .w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+  }
+  */
+
+  /* Focus state style for keyboard navigation for the focusable elements */
+  *[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+    outline: 0.125rem solid var(--base-color-brand--accent);
+    outline-offset: 0.125rem;
+  }
+
+  /* Get rid of top margin on first element in any rich text element */
+  .w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+    margin-top: 0 !important;
+  }
+
+  /* Get rid of bottom margin on last element in any rich text element */
+  .w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Prevent all click events in read-only rich text elements */
+  .w-richtext[contenteditable="false"], .w-richtext[contenteditable="false"] * {
+    pointer-events: none !important;
+  }
+
+  /* Prevent all click events in read-only rich text elements */
+  .w-richtext[contenteditable="false"] a, .w-richtext[contenteditable="false"] a * {
+    pointer-events: auto !important;
+  }
+
+  /* Make sure containers never lose their center alignment */
+  .container-medium,.container-small, .container-large {
+    margin-right: auto !important;
+    margin-left: auto !important;
+  }
+
+  /* 
+  Make the following elements inherit typography styles from the parent and not have hardcoded values. 
+  Important: You will not be able to style for example "All Links" in Designer with this CSS applied.
+  Uncomment this CSS to use it in the project. Leave this message for future hand-off.
+  */
+  /*
+  a,
+  .w-input,
+  .w-select,
+  .w-tab-link,
+  .w-nav-link,
+  .w-slider-arrow-left,
+  .w-slider-arrow-right,
+  .w-dropdown-btn,
+  .w-dropdown-toggle,
+  .w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+  }
+  */
+    </style>
+   </div>
+   <!-- Navbar - Exact copy from homepage -->
+   <div class="navbar_component w-nav" data-animation="default" data-collapse="medium" data-duration="0" data-easing="linear" data-easing2="linear" data-w-id="0547b305-2b0d-598e-1231-b87755d9f7b6" fs-scrolldisable-element="smart-nav" role="banner">
+    <div class="navbar_container container-large">
+     <a class="navbar_logo-link w-nav-brand" href="../index.html" id="w-node-_0547b305-2b0d-598e-1231-b87755d9f7b8-55d9f7b6">
+      <div class="navbar_logo-mask is-1">
+       <div class="navbar_logo-text is-1">
+        Made
+       </div>
+       <div class="navbar_logo-text is-1 is-duplicate">
+        Made
+       </div>
+      </div>
+      <div class="navbar_logo-mask is-2">
+       <div class="navbar_logo-text is-2">
+        by
+       </div>
+       <div class="navbar_logo-text is-2 is-duplicate">
+        by
+       </div>
+      </div>
+      <div class="navbar_logo-mask is-3">
+       <img src="../assets/insidelogoname.png" alt="Pavan" class="navbar_logo-text is-3" style="height: 1.5em; width: auto; object-fit: contain;"/>
+       <img src="../assets/insidelogoname.png" alt="Pavan" class="navbar_logo-text is-3 is-duplicate" style="height: 1.5em; width: auto; object-fit: contain;"/>
+      </div>
+     </a>
+     <nav class="navbar_menu is-page-height-tablet w-nav-menu" id="w-node-_0547b305-2b0d-598e-1231-b87755d9f7bb-55d9f7b6" role="navigation">
+      <div class="navbar_menu-links no-scrollbar">
+       <div class="navbar_link-mask">
+        <a class="navbar_link w-inline-block" href="../index.html#skills">
+         <div class="navbar_link-track">
+          <div class="navbar_link-text">
+           Skills
+          </div>
+          <div class="navbar_link-text is-clone">
+           Skills
+          </div>
+         </div>
+         <div class="navbar_link-dot">
+         </div>
+        </a>
+       </div>
+       <div class="navbar_link-mask">
+        <a class="navbar_link w-inline-block" href="../index.html#experience">
+         <div class="navbar_link-track">
+          <div class="navbar_link-text">
+           Work
+          </div>
+          <div class="navbar_link-text is-clone">
+           Work
+          </div>
+         </div>
+         <div class="navbar_link-dot">
+         </div>
+        </a>
+       </div>
+       <div class="navbar_link-mask">
+        <a class="navbar_link w-inline-block" href="../index.html#work">
+         <div class="navbar_link-track">
+          <div class="navbar_link-text">
+           Projects
+          </div>
+          <div class="navbar_link-text is-clone">
+           Projects
+          </div>
+         </div>
+         <div class="navbar_link-dot">
+         </div>
+        </a>
+       </div>
+       <div class="navbar_link-mask">
+        <a class="navbar_link w-inline-block" href="../index.html#about">
+         <div class="navbar_link-track">
+          <div class="navbar_link-text">
+           About
+          </div>
+          <div class="navbar_link-text is-clone">
+           About
+          </div>
+         </div>
+         <div class="navbar_link-dot">
+         </div>
+        </a>
+       </div>
+       <div class="navbar_link-mask">
+        <a class="navbar_link w-inline-block" href="../index.html#contact">
+         <div class="navbar_link-track">
+          <div class="navbar_link-text">
+           Contact
+          </div>
+          <div class="navbar_link-text is-clone">
+           Contact
+          </div>
+         </div>
+         <div class="navbar_link-dot">
+         </div>
+        </a>
+       </div>
+       <div class="navbar_link-mask">
+        <a class="navbar_link w-inline-block" href="../index.html">
+         <div class="navbar_link-track">
+          <div class="navbar_link-text">
+           ← Back
+          </div>
+          <div class="navbar_link-text is-clone">
+           ← Back
+          </div>
+         </div>
+         <div class="navbar_link-dot">
+         </div>
+        </a>
+       </div>
+       <div class="navbar_mobile-bottom">
+        <div class="navbar_mobile-details-wrapper" id="w-node-a98f0798-92f7-5567-c84d-2d30e1e960dd-55d9f7b6">
+         <div class="navbar_mobile-details">
+          <div class="text-style-tagline">
+           Working in
+          </div>
+         </div>
+         <div class="navbar_mobile-details">
+          <div>
+           Los Angeles, CA
+          </div>
+         </div>
+         <div class="navbar_mobile-details">
+          <div>
+           —building AI systems.
+          </div>
+         </div>
+        </div>
+        <div class="navbar_mobile-details-wrapper">
+         <div class="navbar_mobile-details">
+          <div class="text-style-tagline">
+           Connect
+          </div>
+         </div>
+         <div class="navbar_mobile-details">
+          <a class="navbar_social-link" href="mailto:design.Pavan@gmail.com?subject=Interested%20in%20starting%20a%20project.">
+           design.Pavan@gmail.com
+          </a>
+          <a class="navbar_social-link" href="https://webflow.com/@PavanChauhan" target="_blank">
+           Webflow
+          </a>
+          <a class="navbar_social-link" href="https://www.linkedin.com/in/PavanChauhan/" target="_blank">
+           LinkedIn
+          </a>
+         </div>
+        </div>
+        <div class="navbar_mobile-details-wrapper">
+         <div class="navbar_mobile-details">
+          <div class="text-style-tagline">
+           Agency
+          </div>
+         </div>
+         <div class="navbar_mobile-details">
+          <a class="navbar_social-link" href="mailto:hey@sweven.design?subject=Interested%20in%20starting%20a%20project.">
+           hey@sweven.design
+          </a>
+          <a class="navbar_social-link" href="https://webflow.com/@sweven" target="_blank">
+           Webflow
+          </a>
+          <a class="navbar_social-link" href="https://www.sweven.design" target="_blank">
+           www.sweven.design
+          </a>
+          <a class="navbar_social-link" href="https://www.instagram.com/sweven.htx/?hl=en" target="_blank">
+           Instagram
+          </a>
+          <a class="navbar_social-link" href="https://www.linkedin.com/company/sweven-design" target="_blank">
+           LinkedIn
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </nav>
+     <div class="navbar_menu-button w-nav-button" id="w-node-_0547b305-2b0d-598e-1231-b87755d9f7c5-55d9f7b6">
+      <div class="menu-icon1">
+       <div class="menu-icon_line-top">
+       </div>
+       <div class="menu-icon_line-middle">
+        <div class="menu-icon_line-middle-inner">
+        </div>
+       </div>
+       <div class="menu-icon_line-bottom">
+       </div>
+      </div>
+     </div>
+     <div class="navbar_bg">
+     </div>
+    </div>
+   </div>
+   <!-- Main Content - Exact structure from homepage -->
+   <main class="main-wrapper">
+    <div class="rounded-section-wrapper">
+     <div class="hero-round-wrapper">
+      <section class="section_hero" data-w-id="0ee2984f-4084-e572-36d6-983366a8d2af">
+       <div class="padding-global">
+        <div class="container-large">
+         <div class="hero_content section-content">
+          <div class="background-wrapper">
+           <div class="hero-bg-blur" style="opacity:0">
+           </div>
+           <div class="container-large is-hero-image">
+            <img alt="ASL Recognition Project" class="background-image is-hero hide" height="Auto" loading="eager" src="../assets/project1image.png"/>
+           </div>
+           <div class="background-scroll-trigger" data-w-id="4e3eb41c-b7a5-84fb-d4b6-b3f70577b18b">
+           </div>
+           <div class="hero_mobile-image-overlay" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)">
+           </div>
+          </div>
+          <div class="hero_heading">
+           <div class="hero_heading-1">
+            <div class="hero_heading-mask" data-w-id="d9e84f1d-f53f-7868-d9dd-b0056d4847fa">
+             <div class="heading-style-h0" data-w-id="08ec0be7-2e0d-f3a3-4b62-fde0abc67d25" style="-webkit-transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)">
+              Real-Time
+             </div>
+            </div>
+           </div>
+           <div class="hero_heading-2">
+            <div class="hero_heading-mask is-second" data-w-id="e6ba2799-095d-acd5-f0cd-64c6f2c3b2ef">
+             <div class="heading-style-h0 is-hero-second" data-w-id="76e2e422-00e0-d95a-7ae8-292b0a3bdb2a" style="-webkit-transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 125%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)">
+              ASL Recognition
+             </div>
+            </div>
+           </div>
+          </div>
+          <div class="hero_bottom">
+           <div class="hero_content-wrapper" data-w-id="45bba02c-041e-1d83-f0df-a96d6da98368">
+            <h1 class="heading-style-h5 text-wrap-balance is-h1">
+             <div class="h1-mask">
+              <div class="heading-style-h5 text-wrap-balance" data-w-id="ee00ea79-8ab2-59e9-f08b-a3fbb60f5096" style="-webkit-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)">
+               Bridging communication barriers with AI-powered
+              </div>
+             </div>
+             <div class="h1-mask">
+              <div class="heading-style-h5 text-wrap-balance" data-w-id="66b9f544-2a95-9ef9-a32a-4d0069031642" style="-webkit-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)">
+               sign language translation technology.
+              </div>
+             </div>
+             <div class="h1-mask">
+              <div class="heading-style-h5 text-wrap-balance" data-w-id="d031e493-e903-6eb5-74a6-552e43c4e08b" style="-webkit-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 110%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)">
+               Real-time computer vision &amp; transformer architecture.
+              </div>
+             </div>
+            </h1>
+            <div class="webflow-link_wrapper" data-w-id="18a3253a-5c9a-51dd-9498-d9dd6ce0066d">
+             <!-- Tech Stack Tags -->
+             <div class="tech-stack">
+              <span class="tech-tag">
+               TensorFlow
+              </span>
+              <span class="tech-tag">
+               Computer Vision
+              </span>
+              <span class="tech-tag">
+               Transformer Architecture
+              </span>
+              <span class="tech-tag">
+               MediaPipe
+              </span>
+              <span class="tech-tag">
+               Python
+              </span>
+              <span class="tech-tag">
+               Real-time Processing
+              </span>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+       </div>
+      </section>
+     </div>
+    </div>
+   </main>
+   <!-- Main Content -->
+   <section class="project-content">
+    <div class="project-container">
+     <!-- Project Overview -->
+     <div class="content-section" data-w-id="project-overview-section" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+      <h2 class="section-title" gsap="words-slide-up">
+       Project Overview
+      </h2>
+      <p class="content-text" gsap="words-slide-up">
+       This project combines cutting-edge machine learning with accessibility technology, creating a bridge between the deaf and hearing communities through the power of computer vision and transformer architectures. The system processes spatio-temporal features from hand, pose, and facial landmarks using attention mechanisms for superior sequence understanding.
+      </p>
+      <!-- Metrics -->
+      <div class="metrics-grid" data-w-id="metrics-grid" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+       <div class="metric-card">
+        <div class="metric-number">
+         94%
+        </div>
+        <div class="metric-label">
+         Model Accuracy
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-number">
+         60 FPS
+        </div>
+        <div class="metric-label">
+         Real-time Processing
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-number">
+         250
+        </div>
+        <div class="metric-label">
+         ASL Signs
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-number">
+         100K+
+        </div>
+        <div class="metric-label">
+         Training Videos
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Architecture Section -->
+     <div class="content-section" data-w-id="architecture-section" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+      <h2 class="section-title" gsap="words-slide-up">
+       System Architecture
+      </h2>
+      <div class="content-grid">
+       <div>
+        <h3 class="section-subtitle" gsap="words-slide-up">
+         Transformer-Based Neural Network
+        </h3>
+        <p class="content-text" gsap="words-slide-up">
+         Designed a sophisticated architecture that processes spatio-temporal features from hand, pose, and facial landmarks using attention mechanisms for superior sequence understanding. The model leverages MediaPipe for landmark extraction and employs embedding layers followed by transformer blocks for classification.
+        </p>
+       </div>
+       <div>
+        <div class="image-container">
+         <img alt="Model Architecture" class="project-image" onclick="openFullscreen(this)" src="../images/image21.jpg"/>
+         <p class="image-caption">
+          Neural Network Architecture: MediaPipe landmarks → Embedding layers → Transformer blocks → Classification
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Preprocessing & Landmark Detection -->
+     <div class="content-section" data-w-id="preprocessing-section" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+      <h2 class="section-title" gsap="words-slide-up">
+       Preprocessing &amp; Landmark Detection
+      </h2>
+      <div class="content-grid">
+       <div class="image-container">
+        <img alt="MediaPipe Landmark Detection" class="project-image" onclick="openFullscreen(this)" src="../images/mediapipelandmarks.png"/>
+        <p class="image-caption">
+         MediaPipe Holistic model extracting 543 landmarks from face, hands, and pose
+        </p>
+       </div>
+       <div>
+        <h3 class="section-subtitle" gsap="words-slide-up">
+         MediaPipe Holistic Integration
+        </h3>
+        <p class="content-text" gsap="words-slide-up">
+         The preprocessing pipeline utilizes Google's MediaPipe Holistic model to extract comprehensive landmark data from video frames. This includes 468 facial landmarks, 21 landmarks per hand (42 total), and 33 pose landmarks, resulting in 543 total coordinate points per frame.
+        </p>
+        <p class="content-text" gsap="words-slide-up">
+         Each landmark is normalized and filtered to remove noise, creating a robust feature representation that captures the subtle nuances of sign language gestures while maintaining real-time processing capabilities.
+        </p>
+       </div>
+      </div>
+     </div>
+     <!-- Training Results -->
+     <div class="content-section" data-w-id="training-results-section" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+      <h2 class="section-title" gsap="words-slide-up">
+       Training Results &amp; Performance
+      </h2>
+      <div class="content-grid">
+       <div class="image-container">
+        <img alt="Training Accuracy and Loss" class="project-image" onclick="openFullscreen(this)" src="../images/image22.jpg"/>
+        <p class="image-caption">
+         Model accuracy and loss curves showing convergence over training epochs
+        </p>
+       </div>
+       <div class="image-container">
+        <img alt="Learning Rate Schedule" class="project-image" onclick="openFullscreen(this)" src="../images/image23.jpg"/>
+        <p class="image-caption">
+         Cosine annealing learning rate schedule with warmup phase
+        </p>
+       </div>
+      </div>
+      <div class="content-single" data-w-id="training-text" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+       <p class="content-text" gsap="words-slide-up">
+        The training process utilized advanced optimization techniques including cosine annealing with warm restarts and adaptive learning rate scheduling. The model achieved convergence within 50 epochs, demonstrating efficient learning and strong generalization capabilities across diverse ASL signs.
+       </p>
+      </div>
+     </div>
+     <!-- Performance Analysis -->
+     <div class="content-section" data-w-id="performance-section" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+      <h2 class="section-title" gsap="words-slide-up">
+       Performance Analysis
+      </h2>
+      <div class="content-grid">
+       <div class="image-container">
+        <img alt="Model Comparison" class="project-image" onclick="openFullscreen(this)" src="../images/image24.jpg"/>
+        <p class="image-caption">
+         Performance comparison with baseline models and state-of-the-art approaches
+        </p>
+       </div>
+       <div class="image-container">
+        <img alt="Difficult Class Accuracy" class="project-image" onclick="openFullscreen(this)" src="../images/image25.jpg"/>
+        <p class="image-caption">
+         Accuracy analysis for challenging ASL signs and edge cases
+        </p>
+       </div>
+      </div>
+     </div>
+     <!-- Technical Challenges -->
+     <div class="content-section" data-w-id="challenges-section" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+      <h2 class="section-title" gsap="words-slide-up">
+       Technical Challenges &amp; Solutions
+      </h2>
+      <div class="challenges-list">
+       <div class="challenge-item">
+        <h4 class="challenge-title" gsap="words-slide-up">
+         Real-time Processing Optimization
+        </h4>
+        <p class="challenge-description" gsap="words-slide-up">
+         Achieving 60 FPS processing while maintaining high accuracy required extensive model optimization including quantization, pruning, and efficient landmark extraction pipelines.
+        </p>
+       </div>
+       <div class="challenge-item">
+        <h4 class="challenge-title" gsap="words-slide-up">
+         Data Augmentation &amp; Generalization
+        </h4>
+        <p class="challenge-description" gsap="words-slide-up">
+         Developing robust augmentation strategies to handle varying lighting conditions, hand sizes, and signing speeds across diverse users and environments.
+        </p>
+       </div>
+       <div class="challenge-item">
+        <h4 class="challenge-title" gsap="words-slide-up">
+         Sequence Modeling &amp; Temporal Dependencies
+        </h4>
+        <p class="challenge-description" gsap="words-slide-up">
+         Implementing attention mechanisms to capture long-range temporal dependencies in sign language sequences while maintaining computational efficiency.
+        </p>
+       </div>
+      </div>
+     </div>
+     <!-- Future Improvements -->
+     <div class="content-section" data-w-id="future-section" style="-webkit-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 1rem, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0;filter:blur(10px)">
+      <h2 class="section-title" gsap="words-slide-up">
+       Future Enhancements
+      </h2>
+      <p class="content-text" gsap="words-slide-up">
+       Plans for expanding the system include incorporating continuous sign language recognition, multi-signer support, and deployment on edge devices for accessibility applications. Research directions involve exploring advanced transformer architectures and self-supervised learning techniques.
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- Fullscreen Modal -->
+   <div class="fullscreen-modal" id="fullscreen-modal">
+    <button class="fullscreen-close" onclick="closeFullscreen()">
+     ✕
+    </button>
+    <img alt="" class="fullscreen-image" id="fullscreen-image" src=""/>
+   </div>
+   <!-- Page Transition Overlay -->
+   <div class="page-transition-overlay" id="page-transition-overlay">
+    <div class="transition-image-container">
+     <img alt="" class="transition-project-image" id="transition-image" src=""/>
+     <div class="transition-overlay-gradient">
+     </div>
+     <div class="transition-title" id="transition-title">
+     </div>
+    </div>
+   </div>
+   <!-- Big Cursor CSS - from homepage -->
+   <div class="big-cursor-css w-embed">
+    <style>
+     /* Default cursor */
+      body,
+      body * {
+        cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b239d7aeb290a31ac5_cursor-default%402x.svg") 2 0, auto !important;
+      }
+
+      /* Text cursor */
+      p,
+      h1, h2, h3, h4, h5, h6,
+      input[type="text"],
+      input[type="email"],
+      textarea,
+      [data-text] {
+        cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/6714e4e1f367de40becf9029_cursor-text%402x.svg") 9 19, text !important;
+      }
+
+      /* Hover cursor */
+      a,
+      a *,
+      button,
+      button *,
+      input[type="submit"],
+      input[type="submit"] *,
+      input[type="button"],
+      input[type="button"] *,
+      [data-submit],
+      [data-submit] *,
+      [data-hover],
+      [data-hover] * {
+        cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b212e6b71494aa67ff_cursor-pointer%402x.svg") 12 0, pointer !important;
+      }
+    </style>
+   </div>
+   <!-- Scripts from homepage -->
+   <script defer="" src="../script1.js"></script>
+   <script crossorigin="anonymous" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" src="../script2.js" type="text/javascript">
+   </script>
+   <script src="../script3.js" type="text/javascript">
+   </script>
+   <script src="../script4.js" type="text/javascript">
+   </script>
+   <script src="../script5.js" type="text/javascript">
+   </script>
+   <script src="../script6.js" type="text/javascript">
+   </script>
+   <script src="../script7.js">
+   </script>
+   <script src="../script8.js">
+   </script>
+   <script src="../script9.js">
+   </script>
+   <script src="../script10.js">
+   </script>
+   <script>
+    // Fullscreen functionality
+    function openFullscreen(image) {
+      const modal = document.getElementById('fullscreen-modal');
+      const fullscreenImage = document.getElementById('fullscreen-image');
+      
+      fullscreenImage.src = image.src;
+      fullscreenImage.alt = image.alt;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFullscreen() {
+      const modal = document.getElementById('fullscreen-modal');
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('fullscreen-modal');
+        if (modal.classList.contains('active')) {
+          closeFullscreen();
+        }
+      }
+    });
+
+    // Smooth scrolling for better UX
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Enhanced page loading animation with background image handling
+    window.addEventListener('load', function() {
+      // Hide the loader after page loads
+      const loader = document.getElementById('page-loader');
+      if (loader) {
+        setTimeout(() => {
+          loader.classList.remove('active');
+          loader.style.display = 'none';
+        }, 1500);
+      }
+
+      // Hide the background image immediately after load for smoother transition
+      const backgroundImage = document.querySelector('.background-image.is-hero');
+      if (backgroundImage) {
+        // Delay hiding to allow hero animation to complete
+        setTimeout(() => {
+          backgroundImage.style.opacity = '0';
+          backgroundImage.style.visibility = 'hidden';
+          backgroundImage.style.transform = 'scale(0.9) translateY(20px)';
+          backgroundImage.style.filter = 'blur(10px)';
+        }, 1200);
+      }
+      
+      // Add scroll-triggered animations for content sections
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observe content sections for scroll animations
+      document.querySelectorAll('.content-section').forEach(section => {
+        observer.observe(section);
+      });
+
+      // Enhanced homepage-style animations with better timing
+      const heroElements = document.querySelectorAll('[data-w-id]');
+      heroElements.forEach((element, index) => {
+        // Add staggered delays for smoother animation sequence
+        const delay = index * 120; // Slightly longer delays
+        setTimeout(() => {
+          element.style.transform = 'translate3d(0, 0, 0) scale3d(1, 1, 1)';
+          element.style.opacity = '1';
+          element.style.filter = 'blur(0px)';
+        }, delay);
+      });
+    });
+
+    // Enhanced transition overlay functionality
+    // Enhanced transition overlay functionality with homepage-style animations
+    function showProjectTransition(projectId) {
+      const overlay = document.getElementById('page-transition-overlay');
+      const imageContainer = overlay.querySelector('.transition-image-container');
+      const transitionImage = document.getElementById('transition-image');
+      const transitionTitle = document.getElementById('transition-title');
+      
+      // Set the image and title based on project
+      if (projectId === 'project1') {
+        transitionImage.src = '../assets/project1image.png';
+        transitionTitle.textContent = 'Real-Time ASL Recognition';
+      }
+      
+      // Show overlay with enhanced smooth animation
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      // Enhanced image container animation with scroll-style reveal
+      setTimeout(() => {
+        imageContainer.classList.add('animate');
+        // Add smooth scale and fade effect like homepage scroll animations
+        transitionImage.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        transitionTitle.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s';
+      }, 100);
+      
+      // Navigate to homepage after animation with enhanced smooth fade
+      setTimeout(() => {
+        // Add enhanced fade transition
+        overlay.style.transition = 'opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        overlay.classList.add('fade-out');
+        
+        setTimeout(() => {
+          window.location.href = '../index.html';
+          // Reset overlay with smooth reset
+          setTimeout(() => {
+            overlay.classList.remove('active', 'fade-out');
+            imageContainer.classList.remove('animate');
+            overlay.style.transition = '';
+            transitionImage.style.transition = '';
+            transitionTitle.style.transition = '';
+            document.body.style.overflow = 'auto';
+          }, 400);
+        }, 500);
+      }, 2000);
+    }
+
+    // Smooth back to homepage function with enhanced transitions
+    function goBackToHomepage() {
+      // Create smooth fade out effect
+      document.body.style.transition = 'opacity 0.5s cubic-bezier(0.25, 0.46, 0.45,  0.94)';
+      document.body.style.opacity = '0';
+      
+      setTimeout(() => {
+        window.location.href = '../index.html';
+      }, 400);
+    }
+
+    // Enhanced Page Loading and Transition Management
+    let pageLoadComplete = false;
+    let transitionFromHomepage = sessionStorage.getItem('projectTransition') === 'true';
+    
+    // Preloader management
+    function hideLoader() {
+      const loader = document.getElementById('page-loader');
+      const pageWrapper = document.querySelector('.page-wrapper');
+      const body = document.body;
+      
+      if (loader) {
+        loader.classList.add('hide');
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 600);
+      }
+      
+      // Smooth page reveal
+      setTimeout(() => {
+        body.classList.add('loaded');
+        pageWrapper.classList.add('loaded');
+        pageLoadComplete = true;
+        
+        // Clear transition flag
+        sessionStorage.removeItem('projectTransition');
+      }, transitionFromHomepage ? 300 : 100);
+    }
+    
+    // Enhanced page load handling
+    document.addEventListener('DOMContentLoaded', function() {
+      // Smooth loader timing based on transition source
+      const loaderDelay = transitionFromHomepage ? 1200 : 800;
+      
+      setTimeout(() => {
+        hideLoader();
+      }, loaderDelay);
+      
+      // Smooth reveal of page elements after loader
+      setTimeout(() => {
+        const elements = document.querySelectorAll('[data-w-id]');
+        elements.forEach((el, index) => {
+          if (el.style.opacity === '0' || el.style.transform.includes('translate3d(0, 1rem, 0)')) {
+            setTimeout(() => {
+              el.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+              el.style.opacity = '1';
+              el.style.transform = 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)';
+              el.style.filter = 'blur(0px)';
+            }, index * 50); // Faster stagger for smoother loading
+          }
+        });
+      }, loaderDelay + 200);
+    });
+
+    // Enhanced transition management
+    function showPageTransition(targetPage) {
+      const overlay = document.getElementById('page-transition-overlay');
+      if (!overlay) return;
+      
+      const imageContainer = overlay.querySelector('.transition-image-container');
+      const transitionImage = document.getElementById('transition-image');
+      const transitionTitle = document.getElementById('transition-title');
+      
+      // Set the image and title for homepage
+      transitionImage.src = '../assets/project1image.png';
+      transitionTitle.textContent = 'Returning Home';
+      
+      // Smooth overlay appearance
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      setTimeout(() => {
+        imageContainer.classList.add('animate');
+        transitionImage.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        transitionTitle.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s';
+      }, 100);
+      
+      // Navigate after smooth animation
+      setTimeout(() => {
+        overlay.style.transition = 'opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        overlay.classList.add('fade-out');
+        
+        setTimeout(() => {
+          window.location.href = '../index.html';
+          setTimeout(() => {
+            overlay.classList.remove('active', 'fade-out');
+            imageContainer.classList.remove('animate');
+            overlay.style.transition = '';
+            transitionImage.style.transition = '';
+            transitionTitle.style.transition = '';
+            document.body.style.overflow = 'auto';
+          }, 400);
+        }, 500);
+      }, 1500); // Reduced transition time for better UX
+    }
+
+    // Close transition on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('page-transition-overlay');
+        if (overlay.classList.contains('active')) {
+          overlay.classList.remove('active');
+          overlay.querySelector('.transition-image-container').classList.remove('animate');
+          document.body.style.overflow = 'auto';
+        }
+      }
+    });
+
+    // Improved back navigation handling - no transition, preserve scroll position
+    document.querySelectorAll('a[href*="../index.html"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Save current scroll position if needed
+        sessionStorage.setItem('returnToWork', 'true');
+        window.location.href = '../index.html#work';
+      });
+    });
+
+    // GSAP Animation Initialization
+    function initLenis() {
+      // Lenis: https://github.com/studio-freight/lenis
+      scroll = new Lenis({
+        duration: 1
+      });
+
+      scroll.on('scroll', ScrollTrigger.update);
+      // Header background fade-in on scroll
+      scroll.on('scroll', ({ scroll: scrollPos }) => {
+        const navBg = document.querySelector('.navbar_bg');
+        if (navBg) {
+          const threshold = window.innerHeight;
+          const opacity = Math.min(1, scrollPos / threshold);
+          navBg.style.opacity = opacity;
+          // At full scroll, switch to solid background
+          if (opacity >= 1) {
+            navBg.style.backgroundColor = '#535353';
+          } else {
+            navBg.style.backgroundColor = '#535353b3';
+          }
+        }
+      });
+      
+      gsap.ticker.add((time) => {
+        scroll.raf(time * 1000);
+      });
+
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    function initScrollToAnchorLenis() {
+      $("a[href^='#']").click(function (e) {
+        e.preventDefault(); // Prevent the default jump-to-anchor behavior
+
+        let targetScrollToAnchorLenis = $(this).attr('href');
+        scroll.scrollTo(targetScrollToAnchorLenis, {
+          duration: 1,
+          easing: (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2),
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Wait for page to be properly loaded before initializing animations
+      setTimeout(() => {
+        if (!pageLoadComplete) {
+          // Wait a bit more if page isn't ready
+          setTimeout(initializeAnimations, 500);
+        } else {
+          initializeAnimations();
+        }
+      }, transitionFromHomepage ? 1500 : 1000);
+    });
+    
+    function initializeAnimations() {
+      initLenis();
+      initScrollToAnchorLenis()
+
+      const defaultTriggerPercent = "85%";
+      const defaultStagger = 0.035;
+      const defaultDelay = 0.25;
+
+      // Split text into spans
+      let typeSplit = new SplitType("[gsap]", {
+        types: "words",
+        tagName: "span"
+      });
+
+      // Wrap each word in an additional span with the class `.word-mask`
+      document.querySelectorAll("[gsap] .word").forEach(word => {
+        const wrapper = document.createElement("span");
+        wrapper.classList.add("word-mask");
+        word.parentNode.insertBefore(wrapper, word);
+        wrapper.appendChild(word);
+      });
+
+      function isMobile() {
+        return window.matchMedia("(max-width: 991px)").matches;
+      }
+
+      function createScrollTrigger(triggerElement, timeline, delay, triggerPercent) {
+        ScrollTrigger.create({
+          trigger: triggerElement,
+          start: `top ${triggerPercent}`,
+          onEnter: () => {
+            gsap.delayedCall(delay, () => timeline.play());
+          }
+        });
+        ScrollTrigger.refresh();
+      }
+
+      document.querySelectorAll('[gsap="words-slide-up"]').forEach(element => {
+        let delay = element.getAttribute('delay') ? parseFloat(element.getAttribute('delay')) : defaultDelay;
+        let triggerPercent = element.getAttribute('triggerPercent') || defaultTriggerPercent;
+        let stagger = element.getAttribute('stagger') ? parseFloat(element.getAttribute('stagger')) : defaultStagger;
+
+        if (isMobile()) {
+          delay = 0;
+        }
+
+        let tl = gsap.timeline({ paused: true });
+        let animationOptions = { opacity: 0, ease: "expo.out", stagger: { each: stagger } };
+
+        animationOptions.opacity = 1;
+        tl.from(element.querySelectorAll(".word"), { ...animationOptions, yPercent: 120, duration: 1 });
+
+        createScrollTrigger(element, tl, delay, triggerPercent);
+      });
+
+      gsap.set("[gsap]", { opacity: 1 });
+    }
+   </script>
+  </div>
+ </body>
+</html>
